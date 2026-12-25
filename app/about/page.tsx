@@ -24,25 +24,34 @@ type TeamGroup = {
   members: TeamMember[];
 };
 
-const FOUNDER: TeamMember = {
-  name: "Harsh SN Sisodiya",
-  role: "Founder, CEO & Product Visionary",
-  bio: "Leads the company's vision, product strategy, and day-to-day execution. Oversees product development, business strategy, partnerships, and long-term innovation while guiding Voxlate toward its mission of breaking language barriers.",
-  image: "/images/team/Harsh.jpeg",
-  linkedin: "https://www.linkedin.com/in/harsh-sn-sisodiya-a88a9b385",
-};
+const LEADERSHIP: TeamMember[] = [
+  {
+    name: "Harsh SN Sisodiya",
+    role: "CEO, Executive Head, and Product Visionary",
+    bio: "Leads the company's vision, product strategy, and day-to-day execution. Oversees product development, business strategy, partnerships, and long-term innovation while guiding Voxlate toward its mission of breaking language barriers.",
+    image: "/images/team/Harsh.jpeg",
+    linkedin: "https://www.linkedin.com/in/harsh-sn-sisodiya-a88a9b385",
+  },
+  {
+    name: "Debojit Deb Sarkar",
+    role: "Executive Head and Software Team Lead",
+    bio: "Leads the technical execution of the software team, supervises development activities, and contributes to building and improving Voxlate's core platform.",
+    image: "/images/team/debojit.png",
+    linkedin: "https://www.linkedin.com/in/debojit-deb-sarkar",
+  },
+  {
+    name: "Avigyan Roy",
+    role: "Executive Head and Software Team Lead",
+    bio: "Focuses on microcontroller programming, sensor integration, and developing low-level firmware to power Voxlate’s wearable prototype.",
+    image: "/images/team/avigyan.jpeg",
+    linkedin: "https://www.linkedin.com/in/avigyan-roy-634368397/",
+  },
+];
 
 const TEAM_GROUPS: TeamGroup[] = [
   {
     team: "Software Team",
     members: [
-      {
-        name: "Debojit Deb Sarkar",
-        role: "Software Tech Lead",
-        bio: "Leads the technical execution of the software team, supervises development activities, and contributes to building and improving Voxlate's core platform.",
-        image: "/images/team/debojit.png",
-        linkedin: "https://www.linkedin.com/in/debojit-deb-sarkar",
-      },
       {
         name: "Saptarshi Kar",
         role: "Full-Stack & AI/ML Developer",
@@ -67,17 +76,10 @@ const TEAM_GROUPS: TeamGroup[] = [
       ],
     },
     {
-      team: "Hardware Team",
-      members: [
-        {
-          name: "Avigyan Roy",
-          role: "Hardware Development Engineer",
-          bio: "Focuses on microcontroller programming, sensor integration, and developing low-level firmware to power Voxlate’s wearable prototype.",
-          image: "/images/team/avigyan.jpeg",
-          linkedin: "https://www.linkedin.com/in/avigyan-roy-634368397/",
-        },
-        {
-          name: "Saloni Gupta",
+    team: "Hardware Team",
+    members: [
+      {
+        name: "Saloni Gupta",
           role: "Research and Development Hardware Engineer",
           bio: "Works on circuit design, component selection, and physical prototyping to test and iterate on the wearable device's internal architecture.",
           image: "/images/team/saloni.jpeg",
@@ -88,13 +90,6 @@ const TEAM_GROUPS: TeamGroup[] = [
    {
      team: "Marketing and Sales Team",
      members: [
-       {
-         name: "Rajdeep Kumar Debnath",
-         role: "Marketing Team Member",
-         bio: "Contributes to marketing campaigns, audience outreach, content planning, and brand awareness initiatives, helping expand Voxlate's reach and community.",
-         image: "/images/team/Rajdeep.jpeg",
-         linkedin: "https://www.linkedin.com/in/rajdeep-kumar-debnath-87313b384/",
-       },
         {
           name: "Prabhat Kumar Singh",
           role: "Marketing Team Member",
@@ -103,34 +98,13 @@ const TEAM_GROUPS: TeamGroup[] = [
           linkedin: "https://www.linkedin.com/in/prabhat-kumar-singh-9680813aa/",
         },
         {
-          name: "Soham Barapanda",
-          role: "Marketing and Sales Team Member",
-          bio: "Handles digital outreach, executes social media campaigns, and develops community-focused initiatives to strengthen brand visibility and audience engagement.",
-          image: "/images/team/soham.jpeg",
-          linkedin: "https://www.linkedin.com/in/soham-barapanda-4a1a63373/",
-        },
-        {
-          name: "Urnavo Chowdhury",
-          role: "Marketing and Sales Team Member",
-          bio: "Manages daily sales communications, identifies new outreach opportunities, and ensures a seamless onboarding experience for individuals testing the platform.",
-          image: "/images/team/Urnavo.png",
-          linkedin: "https://www.linkedin.com/in/urnavo-chowdhury/",
-        },
-        {
           name: "Sk.Shamim Raihan",
           role: "Marketing Team Lead",
           bio: "Leads promotional planning, oversees campaign execution, and builds strategic connections to expand Voxlate's market reach.",
           image: "/images/team/shamim.jpeg",
           linkedin: "https://www.linkedin.com/in/sk-shamim-raihan-130779241/",
         },
-        {
-          name: "Soumyadeep Gope",
-          role: "Marketing and Sales Team Member",
-          bio: "Focuses on driving sales outreach, converting leads, executing promotional campaigns, and building strategic customer relationships to accelerate Voxlate's market growth.",
-          image: "/images/team/Soumyadeep.png",
-          linkedin: "https://www.linkedin.com/in/soumyadeep-gope/",
-        },
-     ],
+      ],
    },
   {
     team: "Creative Team",
@@ -256,18 +230,19 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <article className="group mt-14 grid gap-8 border-t border-line pt-10 md:grid-cols-[280px_1fr] md:gap-12">
-            <div className="overflow-hidden rounded-[10px]">
-              <Portrait member={FOUNDER} />
-            </div>
-            <div className="md:pt-2">
-              <p className="vx-label">Founder</p>
-              <h3 className="vx-display mt-3 text-[clamp(2rem,3.6vw,3rem)] text-ink">{FOUNDER.name}</h3>
-              <p className="mt-2 text-[16px] font-medium text-primary">{FOUNDER.role}</p>
-              <p className="mt-5 max-w-[58ch] text-[17px] leading-relaxed text-slate">{FOUNDER.bio}</p>
-              <LinkedIn member={FOUNDER} />
-            </div>
-          </article>
+          <ul className="mt-14 grid grid-cols-1 gap-x-5 gap-y-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-3">
+            {LEADERSHIP.map((leader) => (
+              <li key={leader.name} className="group">
+                <div className="overflow-hidden rounded-[10px]">
+                  <Portrait member={leader} />
+                </div>
+                <h3 className="mt-4 text-[19px] font-semibold leading-snug text-ink">{leader.name}</h3>
+                <p className="mt-1 text-[15px] font-medium text-primary">{leader.role}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-slate">{leader.bio}</p>
+                <LinkedIn member={leader} />
+              </li>
+            ))}
+          </ul>
 
           {TEAM_GROUPS.map((group) => (
             <section
